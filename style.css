@@ -1,0 +1,126 @@
+:root {
+  --accent: #ffb347;
+  --card-bg: rgba(255,255,255,0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a, #0c0c0c);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.site-header {
+  text-align: center;
+  padding: 40px 0;
+}
+.site-title {
+  font-size: 3rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 40px auto;
+  position: relative;
+}
+
+.stage {
+  width: 800px;
+  height: 420px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+
+.carousel {
+  width: 700px;
+  height: 360px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.cell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  width: 420px;
+  height: 260px;
+  margin-left: -210px;
+  margin-top: -130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  backface-visibility: hidden;
+}
+
+.card-left {
+  width: 45%;
+}
+.card-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.card-right {
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.name {
+  font-size: 28px; 
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.desc {
+  font-size: 16px;
+  color: #ccc;
+  text-align: center;
+}
+
+.paw-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  width: 90px;
+  height: 90px;
+  text-align: center;
+  align-content: center;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.paw-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-50%) scale(1.15);
+}
+.paw-btn.left { left: 40px; }
+.paw-btn.right { right: 40px; }

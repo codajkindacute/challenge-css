@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative Carousel Slider</title>
+  <link href="style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-title">Ảnh nhạc sĩ</div>
+  </header>
+
+  <main class="wrap">
+    <button class="paw-btn left" id="btnPrev">◀</button>
+    <div class="stage" id="stage">
+      <div class="carousel" id="carousel">
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+              <img src="./ảnh/b1a764c28400cb8646dbc6e1e30e4230.jpg" alt="Ảnh 1">
+            </div>
+            <div class="card-right">
+              <h2 class="name">Ảnh 1</h2>
+              <p class="desc">Men I Trust</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+              <img src="./ảnh/738e761451cebbcc0d364bcc52b5d3b3.jpg" alt="Ảnh 2">
+            </div>
+            <div class="card-right">
+              <h2 class="name">Ảnh 2</h2>
+              <p class="desc">Radio Head</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="paw-btn right" id="btnNext">▶</button>
+  </main>
+
+  <script>
+    const CELL_COUNT = document.querySelectorAll('.cell').length;
+    const ANGLE = 360 / CELL_COUNT;
+    const RADIUS = 360;
+    const carousel = document.getElementById('carousel');
+    const cells = Array.from(carousel.querySelectorAll('.cell'));
+    const cards = cells.map(c => c.querySelector('.card'));
+
+    cells.forEach((cell, i) => {
+      const a = i * ANGLE;
+      cell.style.transform = `rotateY(${a}deg) translateZ(${RADIUS}px)`;
+    });
+
+    let rotation = 0;
+    function render(animate = false) {
+      carousel.style.transition = animate ? 'transform 600ms cubic-bezier(.2,.8,.2,1)' : 'none';
+      carousel.style.transform = `translateZ(-${RADIUS}px) rotateY(${rotation}deg)`;
+      cells.forEach((cell, i) => {
+        const slideAngle = i * ANGLE;
+        const total = rotation + slideAngle;
+        const card = cards[i];
+        card.style.transform = `rotateY(${-total}deg) translateZ(50px)`;
+        card.style.transition = animate ? 'transform 600ms cubic-bezier(.2,.8,.2,1)' : 'none';
+      });
+    }
+
+    render(false);
+
+    function snapToNext() { rotation -= ANGLE; render(true); }
+    function snapToPrev() { rotation += ANGLE; render(true); }
+
+    document.getElementById('btnNext').addEventListener('click', snapToNext);
+    document.getElementById('btnPrev').addEventListener('click', snapToPrev);
+  </script>
+</body>
+</html>
